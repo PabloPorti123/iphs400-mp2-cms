@@ -43,3 +43,20 @@ ts,session,phase,provider,model,effort,ctx_pct,five_h_pct,weekly_pct
 2026-10-27T05:04:23Z,demo,unlabelled,anthropic,Opus,,63.0,,
 2026-10-27T05:04:31Z,demo,unlabelled,anthropic,Opus,,63.0,,
 2026-10-27T05:06:02Z,86cda06a,unlabelled,anthropic,Sonnet 5.5,medium,5.0,5,1
+2026-10-27T05:08:40Z,86cda06a,unlabelled,anthropic,Sonnet 5.5,medium,5.0,6,1
+2026-12-18T04:16:03Z,a13e885b,grill,anthropic,Opus 5.5,high,7.0,9,3
+2026-12-18T04:18:48Z,a13e885b,grill,anthropic,Opus 5.5,high,8.0,10,3
+2026-12-18T04:21:27Z,a13e885b,grill,anthropic,Opus 5.5,high,9.0,11,3
+2026-12-18T04:24:12Z,a13e885b,grill,anthropic,Opus 5.5,high,9.0,13,3
+2026-12-18T04:26:46Z,a13e885b,grill,anthropic,Opus 5.5,high,10.0,13,3
+2026-12-18T04:29:15Z,a13e885b,grill,anthropic,Opus 5.5,high,10.0,14,3
+2026-12-18T04:30:13Z,a13e885b,grill,anthropic,Opus 5.5,high,10.0,15,3
+2026-12-18T04:34:30Z,a13e885b,spec,anthropic,Opus 5.5,high,12.0,17,4
+2026-12-18T04:38:12Z,a13e885b,spec,anthropic,Opus 5.5,high,13.0,18,4
+2026-12-18T04:46:18Z,a13e885b,tickets,anthropic,Opus 5.5,high,14.0,20,4
+2026-12-18T05:26:13Z,91e96088,tickets,anthropic,Sonnet 5.5,high,5.0,22,4
+2026-12-18T05:38:46Z,11cab454,T01,anthropic,Sonnet 5.5,high,12.0,29,6
+2026-12-18T05:41:22Z,11cab454,T01,anthropic,Sonnet 5.5,high,13.0,31,6
+2026-12-18T05:50:56Z,a712d705,T02,anthropic,Sonnet 5.5,high,9.0,36,7
+2026-12-18T06:00:50Z,a712d705,T02,anthropic,Sonnet 5.5,high,11.0,40,7
+2026-12-18T06:11:20Z,eb5a3271,T03,anthropic,Sonnet 5.5,high,14.0,48,8
