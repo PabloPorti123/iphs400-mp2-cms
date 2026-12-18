@@ -1,0 +1,12 @@
+/* Public site styles. Written to fit a 390 px phone with no sideways scrolling. */
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body { font: 16px/1.6 system-ui, sans-serif; margin: 0 auto; max-width: 42rem; padding: 1rem;
+       overflow-wrap: anywhere; }
+header a { font-weight: 700; text-decoration: none; }
+main { margin-block: 2rem; }
+h1 { font-size: 1.75rem; line-height: 1.25; }
+ul, ol { padding-inline-start: 1.5rem; }
+pre { overflow-x: auto; padding: .75rem; background: #8881; }
+code { overflow-wrap: anywhere; }
+blockquote { margin-inline: 0; padding-inline-start: 1rem; border-inline-start: 4px solid #8886; }
