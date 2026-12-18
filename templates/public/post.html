@@ -1,0 +1,8 @@
+{% extends "public/layout.html" %}
+{% block content %}
+  <article>
+    <h1>{{ post.title }}</h1>
+    <p><small>{{ post.first_published_at | eastern_date }}</small></p>
+    {{ body }}
+  </article>
+{% endblock %}

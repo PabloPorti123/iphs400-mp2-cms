@@ -51,7 +51,7 @@ def resolve_secret_key(value: str | None) -> str:
 
 SECRET_KEY = resolve_secret_key(os.environ.get("CMS_SECRET_KEY"))
 DATABASE_PATH = ROOT / (os.environ.get("CMS_DATABASE") or "cms.db")  # absolute paths stay as given
-SITE_TITLE = os.environ.get("CMS_SITE_TITLE", "My CMS")
+SITE_TITLE = os.environ.get("CMS_SITE_TITLE", "Knox County Historical Society")
 # Set this to your Pages URL once you deploy, e.g.
 # https://yourname.github.io/iphs400-mp2-cms/
 BASE_PATH = os.environ.get("CMS_BASE_PATH", "")

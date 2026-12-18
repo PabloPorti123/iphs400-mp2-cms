@@ -90,6 +90,13 @@ def list_posts(conn: sqlite3.Connection) -> list[Post]:
     return [_post(r) for r in rows]
 
 
+def published_posts(conn: sqlite3.Connection) -> list[Post]:
+    """What visitors may see: published posts, newest first by first publication."""
+    rows = conn.execute(_SELECT + " WHERE p.status = 'published'"
+                        " ORDER BY p.first_published_at DESC, p.id DESC").fetchall()
+    return [_post(r) for r in rows]
+
+
 def get_post(conn: sqlite3.Connection, post_id: int) -> Post | None:
     try:
         row = conn.execute(_SELECT + " WHERE p.id = ?", (post_id,)).fetchone()

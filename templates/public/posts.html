@@ -1,0 +1,9 @@
+{% extends "public/layout.html" %}
+{% block content %}
+  <h1>All posts</h1>
+  {% if posts %}
+    {% include "public/_post_list.html" %}
+  {% else %}
+    <p>Nothing published yet.</p>
+  {% endif %}
+{% endblock %}

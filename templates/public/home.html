@@ -1,8 +1,10 @@
-{% extends "base.html" %}
+{% extends "public/layout.html" %}
 {% block content %}
-  <h1>{{ title }}</h1>
-  {% if items %}
-    <ul>{% for item in items %}<li><a href="{{ item.href }}">{{ item.title }}</a></li>{% endfor %}</ul>
+  <h1>{{ site_title }}</h1>
+  <h2>Recent posts</h2>
+  {% if posts %}
+    {% include "public/_post_list.html" %}
+    <p><a href="{{ root }}posts.html">All posts</a></p>
   {% else %}
     <p>Nothing published yet.</p>
   {% endif %}

@@ -4,26 +4,15 @@ from __future__ import annotations
 import secrets
 import sqlite3
 from collections.abc import Iterator
-from datetime import datetime
-from zoneinfo import ZoneInfo
 
 from fastapi import Depends, HTTPException, Request
 from fastapi.templating import Jinja2Templates
 
 from app import accounts, db, settings
 from app.accounts import User
+from app.times import eastern
 
 templates = Jinja2Templates(directory=str(settings.TEMPLATES))
-
-EASTERN = ZoneInfo("America/New_York")  # times are stored in UTC and shown in Eastern
-
-
-def eastern(value: str | None) -> str:
-    if not value:
-        return ""
-    when = datetime.fromisoformat(value).astimezone(EASTERN)
-    return f"{when:%b} {when.day}, {when.year}, {when.hour % 12 or 12}:{when:%M %p}"
-
 
 templates.env.filters["eastern"] = eastern
 
