@@ -1,0 +1,5 @@
+{% extends "admin/layout.html" %}
+{% block content %}
+  <h1>Hello, {{ user.display_name }}</h1>
+  <p>You are signed in to the admin console as {{ user.role }}.</p>
+{% endblock %}

@@ -5,10 +5,11 @@ door.
 """
 
 
-def test_admin_console_answers(client):
-    response = client.get("/admin")
+def test_admin_console_answers(client_as):
+    # T01: strangers are now redirected to sign in, so the check signs in first.
+    response = client_as("admin").get("/admin")
     assert response.status_code == 200
-    assert "hello admin" in response.text.lower()
+    assert "hello, tom" in response.text.lower()
 
 
 def test_public_home_answers(client):

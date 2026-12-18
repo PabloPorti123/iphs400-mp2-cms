@@ -13,9 +13,14 @@ Do not fork: a fork arrives without an Issues tab, and your tickets live in Issu
 
 ```bash
 uv sync
-cp .env.example .env
-uv run cms serve        # then open http://localhost:8000/admin  -> "T00: hello admin"
+cp .env.example .env    # settings are loaded from .env automatically
+uv run python scripts/seed_demo.py   # Tom (admin), Karen and Linda (editors); safe to run twice
+uv run cms serve        # then open http://localhost:8000/admin and sign in
 ```
+
+Sign in as `tom@example.test` (password `CMS_ADMIN_PASSWORD` in `.env`), or as
+`karen@example.test` / `linda@example.test` (password `CMS_EDITOR_PASSWORD`).
+Variables set in your shell win over `.env`.
 
 ## What is here
 
