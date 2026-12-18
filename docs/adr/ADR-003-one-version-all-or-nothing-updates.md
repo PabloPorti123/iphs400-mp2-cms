@@ -24,15 +24,24 @@ Each post and page has one version. Updating the site sends every waiting change
 or none. Before it runs, a warning lists each new, modified, or removed item with
 who last edited it and when, and the person proceeds or cancels.
 
+There is one exception. If the waiting changes include an edit to a protected post
+or page that was already published, the CMS refuses a site update from an editor
+and says to ask an admin. An admin can still update the site. Publishing or
+unpublishing a protected item does not trigger this, because an admin did it on
+purpose.
+
 ## Consequences
 
 - There is one thing to edit and one thing to send, which suits volunteers who are
   not technical.
-- An urgent announcement never waits for approval, but it can take a half-finished
-  edit to a published post public with it. The warning is the only safeguard.
-- Someone who sees another person's unfinished change can finish it, unpublish it,
-  send it as it is, or cancel. If the item is protected, an editor can only send
-  it or cancel.
+- A site update can take a half-finished edit to an unprotected post public with
+  it. The warning is the only safeguard there, but any editor can finish that edit
+  or unpublish the post first.
+- An editor can never send an admin's unfinished edit to protected content, such as
+  Tom's research.
+- The cost is that such an edit holds back everything, including an urgent
+  announcement, until an admin updates the site. The CMS cannot tell a finished
+  edit from an unfinished one, so this applies until the edit has been sent.
 - The CMS must remember what the last successful site update contained, or it
   cannot list modified and removed items.
 - Moving to separate draft copies later would change the database, the editing
