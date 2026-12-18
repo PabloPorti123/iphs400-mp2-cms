@@ -8,7 +8,7 @@
 </head>
 <body>
   {% block header %}<header><a href="{{ home_path | default('index.html') }}">{{ title }}</a></header>{% endblock %}
-  <main>{% block content %}{% endblock %}</main>
+  <main>{% block messages %}{% endblock %}{% block content %}{% endblock %}</main>
   <footer><small>IPHS 400 Mini-Project #2</small></footer>
 </body>
 </html>

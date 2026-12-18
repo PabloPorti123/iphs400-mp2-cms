@@ -12,17 +12,37 @@
   input[type=email], input[type=password] { width: 100%; font: inherit; padding: .5rem; }
   button { font: inherit; padding: .5rem 1rem; cursor: pointer; }
   .error { border-left: 4px solid #b00020; padding: .5rem .75rem; background: #b0002018; }
-  form.inline { margin: 0; }
+  textarea { width: 100%; font: inherit; padding: .5rem; min-height: 14rem; }
+  input[type=text] { width: 100%; font: inherit; padding: .5rem; }
+  form.inline { margin: 0; display: inline; }
+  nav { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: center; }
+  .notice { border-left: 4px solid #1a7f37; padding: .5rem .75rem; background: #1a7f3718; }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; padding: .4rem .5rem; border-bottom: 1px solid #8884; }
+  .actions { white-space: nowrap; }
+  .hint { opacity: .75; font-size: .9rem; }
 </style>
 {% endblock %}
 {% block header %}
 <header>
   <strong>{{ site_title }}</strong>
   {% if user %}
+  <nav aria-label="Console">
+    <a href="{{ url_for('admin_home') }}">Dashboard</a>
+    <a href="{{ url_for('posts_list') }}">Posts</a>
+    <a href="{{ url_for('post_new') }}">New post</a>
+  </nav>
   <form class="inline" method="post" action="{{ url_for('logout') }}">
     <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
     <button type="submit">Sign out</button>
   </form>
   {% endif %}
 </header>
+{% endblock %}
+{% block messages %}
+  {% for message in messages %}
+  {% if message.kind == "error" %}<p class="error" role="alert">{{ message.text }}</p>
+  {% else %}<p class="notice" role="status">{{ message.text }}</p>{% endif %}
+  {% endfor %}
 {% endblock %}

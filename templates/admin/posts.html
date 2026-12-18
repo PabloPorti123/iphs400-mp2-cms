@@ -1,0 +1,33 @@
+{% extends "admin/layout.html" %}
+{% block content %}
+  <h1>Posts</h1>
+  <p><a href="{{ url_for('post_new') }}"><strong>New post</strong></a></p>
+  {% if posts %}
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Title</th><th>Author</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+    {% for post in posts %}
+      <tr>
+        <td><a href="{{ url_for('post_edit', post_id=post.id) }}">{{ post.title }}</a></td>
+        <td>{{ post.author_name }}</td>
+        <td>{{ "Published" if post.is_published else "Draft" }}</td>
+        <td class="actions">
+          {% if post.is_published %}
+          <form class="inline" method="post" action="{{ url_for('post_unpublish', post_id=post.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button type="submit">Unpublish</button>
+          </form>
+          {% else %}
+          <a href="{{ url_for('post_publish_form', post_id=post.id) }}">Publish…</a>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  <p>There are no posts yet.</p>
+  {% endif %}
+{% endblock %}

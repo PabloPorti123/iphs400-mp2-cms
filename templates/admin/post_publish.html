@@ -1,0 +1,18 @@
+{% extends "admin/layout.html" %}
+{% block content %}
+  <h1>Publish “{{ post.title }}”?</h1>
+  <ul>
+    <li><strong>Check for private information.</strong> Donors’ email addresses, phone numbers, and donation records must never be public.</li>
+    {% if post.address_locked %}
+    <li>The web address <code>{{ post.slug }}</code> is already locked.</li>
+    {% else %}
+    <li>The web address <code>{{ post.slug }}</code> will lock once you publish. It cannot be changed afterwards, even if you unpublish.</li>
+    {% endif %}
+    <li>Visitors see the post after the next site update.</li>
+  </ul>
+  <form method="post" action="{{ url_for('post_publish', post_id=post.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <button type="submit">Publish</button>
+    <a href="{{ url_for('post_edit', post_id=post.id) }}">Cancel</a>
+  </form>
+{% endblock %}

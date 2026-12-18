@@ -13,6 +13,21 @@ CREATE TABLE IF NOT EXISTS users (
     active        INTEGER NOT NULL DEFAULT 1,
     password_hash TEXT    NOT NULL
 );
+
+-- Times are ISO 8601 in UTC. first_published_at is set once, and it is what locks
+-- the web address (slug) for good, even after the post is unpublished.
+CREATE TABLE IF NOT EXISTS posts (
+    id                 INTEGER PRIMARY KEY,
+    title              TEXT    NOT NULL,
+    slug               TEXT    NOT NULL UNIQUE,
+    body               TEXT    NOT NULL DEFAULT '',
+    status             TEXT    NOT NULL DEFAULT 'draft' CHECK (status IN ('draft', 'published')),
+    author_id          INTEGER NOT NULL REFERENCES users (id),
+    last_edited_by     INTEGER NOT NULL REFERENCES users (id),
+    created_at         TEXT    NOT NULL,
+    updated_at         TEXT    NOT NULL,
+    first_published_at TEXT
+);
 """
 
 

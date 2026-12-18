@@ -21,7 +21,7 @@ from fastapi.responses import RedirectResponse
 from starlette.middleware.sessions import SessionMiddleware
 
 from app import db, settings
-from app.routes import auth, console
+from app.routes import auth, console, posts
 from app.web import NotSignedIn, templates
 
 SESSION_HOURS = 12
@@ -56,6 +56,7 @@ def create_app(
 
     app.include_router(auth.router)
     app.include_router(console.router)
+    app.include_router(posts.router)
 
     @app.get("/")
     def public_home(request: Request):
